@@ -308,365 +308,110 @@ body::after {
   }
 }
 
+/* FINAL REPORT â€” consolidated styling. Keep this once, at the end. */
+body:has(.ad-final) #story {
+  width: min(94%, 1000px) !important;
+  max-width: 1000px !important;
+  margin: 28px auto !important;
+}
+body:has(.ad-final) #passages {
+  width: 100% !important;
+  max-width: none !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body:has(.ad-final) .passage {
+  width: 100% !important;
+  max-width: none !important;
+}
+.ad-final, .ad-final * {box-sizing: border-box;}
 .ad-final {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 48px);
   background: #111c2b;
+  border: 1px solid #40536b;
   color: #f1f5fa;
-  max-width: 760px;
-  padding: clamp(24px, 5vw, 50px);
-  margin: 24px auto;
-  font-family: Arial, sans-serif;
-  border: 1px solid #3b4c64;
+  font: 16px/1.6 Arial, Helvetica, sans-serif;
+  text-align: left;
 }
-
-.ad-eyebrow {
+.ad-final .ad-eyebrow {
   color: #e5b970;
-  font-size: 11px;
-  font-weight: 700;
+  font: 700 11px/1.4 Arial, sans-serif;
   letter-spacing: 2px;
-  margin-bottom: 20px;
+  margin-bottom: 12px;
 }
-
 .ad-final h1 {
-  color: white;
-  font-size: clamp(30px, 5vw, 48px);
-  line-height: 1.1;
-  margin-bottom: 20px;
+  color: #fff;
+  font: 700 clamp(30px, 5vw, 48px)/1.12 Georgia, serif;
+  letter-spacing: normal;
+  margin: 8px 0 18px;
 }
-
 .ad-final h2 {
   color: #e5b970;
-  font-size: clamp(23px, 4vw, 34px);
-  margin: 30px 0 12px;
+  font: 700 clamp(24px, 3vw, 34px)/1.2 Georgia, serif;
+  margin: 28px 0 12px;
 }
-
-.ad-results {
+.ad-final h3 {color: #e5b970; font-size: 16px;}
+.ad-final p {color: #e1e8f0; font-size: 15px; line-height: 1.6; margin: 12px 0 18px;}
+.ad-final .ad-results {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin: 30px 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  margin: 26px 0;
+  padding: 0;
 }
-
-.ad-results > div {
-  padding: 22px;
+/* SugarCube may insert <br> nodes on line breaks. These must not become grid cells. */
+.ad-final .ad-results > br {display: none !important;}
+.ad-final .ad-results > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  margin: 0;
+  padding: 20px;
   background: #223449;
   border: 1px solid #3c516a;
+  text-align: left;
 }
-
-.ad-results span {
+.ad-final .ad-results span {
   display: block;
-  font-size: 10px;
-  letter-spacing: 1px;
   color: #b4c7d9;
+  font: 700 11px/1.35 Arial, sans-serif;
+  letter-spacing: 1px;
   margin-bottom: 10px;
 }
-
-.ad-results strong {
+.ad-final .ad-results strong {
   display: block;
-  font-size: clamp(19px, 3vw, 30px);
-  color: white;
+  color: #fff;
+  font: 800 clamp(21px, 3vw, 30px)/1.2 Arial, sans-serif;
   overflow-wrap: anywhere;
 }
-
-.ad-takeaway {
-  padding: 24px;
-  margin-top: 25px;
+.ad-final .ad-takeaway {
+  width: 100%;
+  padding: 22px;
+  margin: 24px 0;
   border-left: 4px solid #e5b970;
   background: #223449;
 }
-
-.ad-takeaway h3 {
-  color: #e5b970;
-}
-
-.ad-small {
-  color: #bac9d8;
-  font-size: 12px;
-  line-height: 1.6;
-  margin-top: 25px;
-}
-
-.ad-final a {
-  color: #e5b970;
-}
-
-@media (max-width: 480px) {
-  .ad-results > div {
-    padding: 12px;
-  }
-}
-
-/* =====================================
-   FINAL REPORT — LAYOUT FIX
-   ===================================== */
-
-/* Allow ending to use full available width */
-body:has(.ad-final) #passages {
-  max-width: 100% !important;
-  width: 100% !important;
-  padding: 0 !important;
-}
-
-body:has(.ad-final) .passage {
-  max-width: 100% !important;
-  width: 100% !important;
-}
-
-/* Main report container */
-.ad-final {
-  box-sizing: border-box !important;
-  width: min(100%, 800px) !important;
-  max-width: 800px !important;
-  margin: 30px auto !important;
-  padding: clamp(24px, 4vw, 44px) !important;
-  background: #111c2b !important;
-  color: #f1f5fa !important;
-  border: 1px solid #40536b;
-  font-family: Arial, Helvetica, sans-serif !important;
-  font-size: 16px !important;
-  line-height: 1.6 !important;
-}
-
-/* Reset conflicting inherited text styles */
-.ad-final p,
-.ad-final div,
-.ad-final span {
-  box-sizing: border-box;
-  font-family: Arial, Helvetica, sans-serif !important;
-  letter-spacing: normal;
-  line-height: 1.5;
-}
-
-.ad-final p {
-  color: #e1e8f0 !important;
-  font-size: 15px !important;
-  margin: 12px 0 !important;
-}
-
-.ad-final h1 {
-  color: #fff !important;
-  font-family: Georgia, serif !important;
-  font-size: clamp(30px, 4vw, 46px) !important;
-  line-height: 1.1 !important;
-  margin: 10px 0 18px !important;
-}
-
-.ad-final h2 {
-  color: #e5b970 !important;
-  font-family: Georgia, serif !important;
-  font-size: clamp(24px, 3vw, 32px) !important;
-  margin: 20px 0 10px !important;
-}
-
-.ad-final h3 {
-  color: #e5b970 !important;
-  font-size: 16px !important;
-}
-
-/* Eyebrow */
-.ad-final .ad-eyebrow {
-  color: #e5b970 !important;
-  font-size: 11px !important;
-  font-weight: 700 !important;
-  letter-spacing: 2px !important;
-  margin-bottom: 12px !important;
-}
-
-/* Stat grid */
-.ad-final .ad-results {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 12px !important;
-  margin: 25px 0 !important;
-  width: 100% !important;
-}
-
-.ad-final .ad-results > div {
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: center !important;
-  min-width: 0 !important;
-  padding: 18px !important;
-  background: #223449 !important;
-  border: 1px solid #3c516a !important;
-  text-align: left !important;
-}
-
-.ad-final .ad-results span {
-  display: block !important;
-  color: #b4c7d9 !important;
-  font-size: 11px !important;
-  font-weight: 700 !important;
-  letter-spacing: 1px !important;
-  margin-bottom: 8px !important;
-}
-
-.ad-final .ad-results strong {
-  display: block !important;
-  color: white !important;
-  font-size: clamp(21px, 3vw, 30px) !important;
-  font-weight: 800 !important;
-  letter-spacing: normal !important;
-  line-height: 1.2 !important;
-}
-
-/* Takeaway */
-.ad-final .ad-takeaway {
-  padding: 22px !important;
-  margin: 20px 0 !important;
-  border-left: 4px solid #e5b970 !important;
-  background: #223449 !important;
-}
-
-.ad-final .ad-small {
-  font-size: 12px !important;
-  color: #bac9d8 !important;
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-  .ad-final {
-    margin: 12px auto !important;
-    padding: 20px !important;
-  }
-
-  .ad-final .ad-results {
-    grid-template-columns: 1fr !important;
-  }
-
-  .ad-final .ad-results > div {
-    padding: 16px !important;
-  }
-}
-
-
-/* ==========================================
-   TWINE FINAL REPORT — WIDTH & LAYOUT FIX
-   ========================================== */
-
-/* Widen the actual Twine passage container */
-body:has(.ad-final) #passages,
-body:has(.ad-final) #passages .passage,
-body:has(.ad-final) #story {
-  width: 100% !important;
-  max-width: 100% !important;
-  box-sizing: border-box !important;
-}
-
-/* Make report fill the available page area */
-body:has(.ad-final) .ad-final {
-  width: 100% !important;
-  max-width: 900px !important;
-  min-width: 0 !important;
-  margin: 0 auto !important;
-  padding: clamp(24px, 4vw, 48px) !important;
-  box-sizing: border-box !important;
-  display: block !important;
-  float: none !important;
-}
-
-/* Ensure text is readable */
-.ad-final,
-.ad-final p,
-.ad-final li {
-  font-size: 16px !important;
-  line-height: 1.65 !important;
-  letter-spacing: normal !important;
-}
-
-.ad-final h1 {
-  font-size: clamp(32px, 5vw, 52px) !important;
-  line-height: 1.12 !important;
-  letter-spacing: normal !important;
-}
-
-.ad-final h2 {
-  font-size: clamp(25px, 3vw, 36px) !important;
-  line-height: 1.2 !important;
-}
-
-/* Force statistics into a proper two-column layout */
-body:has(.ad-final) .ad-final .ad-results {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 16px !important;
-  width: 100% !important;
-  max-width: none !important;
-  margin: 30px 0 !important;
-  padding: 0 !important;
-  float: none !important;
-  clear: both !important;
-}
-
-/* Reset individual stat cards */
-.ad-final .ad-results > div {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: flex-start !important;
-  justify-content: center !important;
-  width: auto !important;
-  max-width: none !important;
-  min-width: 0 !important;
-  margin: 0 !important;
-  padding: 20px !important;
-  box-sizing: border-box !important;
-  float: none !important;
-  position: static !important;
-  background: #223449 !important;
-  border: 1px solid #3c516a !important;
-}
-
-/* Reset stat labels and values */
-.ad-final .ad-results span {
-  font-size: 12px !important;
-  color: #b4c7d9 !important;
-  letter-spacing: 1px !important;
-  margin: 0 0 10px !important;
-}
-
-.ad-final .ad-results strong {
-  font-size: clamp(22px, 3vw, 30px) !important;
-  color: #ffffff !important;
-  line-height: 1.2 !important;
-  margin: 0 !important;
-}
-
-/* Prevent unwanted narrow layouts */
-.ad-final .ad-takeaway,
-.ad-final .ad-eyebrow {
-  width: 100% !important;
-  max-width: none !important;
-  box-sizing: border-box !important;
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-  .ad-final {
-    padding: 22px !important;
-  }
-
-  body:has(.ad-final) .ad-final .ad-results {
-    grid-template-columns: 1fr !important;
-  }
-}
-
-/* FINAL REPORT ONLY: remove unwanted slant/italics */
-body:has(.ad-final) .ad-final,
-body:has(.ad-final) .ad-final * {
-  font-style: normal !important;
-  transform: none !important;
-  rotate: none !important;
-  skew: none !important;
-}
-</style><script role="script" id="twine-user-script" type="text/twine-javascript"></script><tw-passagedata pid="1" name="StoryInit" tags="" position="25,25" size="100,100">&lt;&lt;set $budget = 150000&gt;&gt;
+.ad-final .ad-small {color: #bac9d8; font-size: 12px; line-height: 1.6;}
+.ad-final a, .ad-final a.link-internal {color: #e5b970; border-color: #e5b970;}
+@media(max-width:600px) {
+  body:has(.ad-final) #story {width: calc(100% - 24px) !important; margin: 12px auto !important;}
+  .ad-final {padding: 20px;}
+  .ad-final .ad-results {grid-template-columns: 1fr;}
+  .ad-final .ad-results > div {padding: 16px;}
+}</style><script role="script" id="twine-user-script" type="text/twine-javascript"></script><tw-passagedata pid="1" name="StoryInit" tags="" position="25,25" size="100,100">&lt;&lt;set $budget = 150000&gt;&gt;
 &lt;&lt;set $morale = 100&gt;&gt;
 &lt;&lt;set $academics = 100&gt;&gt;
 &lt;&lt;set $spent = 0&gt;&gt;
-&lt;&lt;set $cuts = 0&gt;&gt;</tw-passagedata><tw-passagedata pid="2" name="StoryCaption" tags="" position="150,25" size="100,100">&lt;div class=&quot;status&quot;&gt;&lt;span&gt;REMAINING BUDGET &lt;strong&gt;&lt;&lt;print &quot;$&quot; + $budget.toLocaleString()&gt;&gt;&lt;/strong&gt;&lt;/span&gt;&lt;span&gt;MORALE &lt;strong&gt;&lt;&lt;print $morale&gt;&gt;/100&lt;/strong&gt;&lt;/span&gt;&lt;span&gt;ACADEMICS &lt;strong&gt;&lt;&lt;print $academics&gt;&gt;/100&lt;/strong&gt;&lt;/span&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="3" name="Begin" tags="" position="275,25" size="100,100">&lt;&lt;set $budget = 150000&gt;&gt;
-&lt;&lt;set $morale = 50&gt;&gt;
-&lt;&lt;set $academics = 50&gt;&gt;
-&lt;&lt;set $decisions = []&gt;&gt;&lt;&lt;set $spent = 0&gt;&gt;&lt;&lt;set $cuts = 0&gt;&gt;
-
-&#39;&#39;The cost of competition&#39;&#39;
+&lt;&lt;set $cuts = 0&gt;&gt;</tw-passagedata><tw-passagedata pid="2" name="StoryCaption" tags="" position="150,25" size="100,100">&lt;div class=&quot;status&quot;&gt;&lt;span&gt;REMAINING BUDGET &lt;strong&gt;&lt;&lt;print &quot;$&quot; + $budget.toLocaleString()&gt;&gt;&lt;/strong&gt;&lt;/span&gt;&lt;span&gt;MORALE &lt;strong&gt;&lt;&lt;print $morale&gt;&gt;/100&lt;/strong&gt;&lt;/span&gt;&lt;span&gt;ACADEMICS &lt;strong&gt;&lt;&lt;print $academics&gt;&gt;/100&lt;/strong&gt;&lt;/span&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="3" name="Begin" tags="" position="275,25" size="100,100">&#39;&#39;The cost of competition&#39;&#39;
 
 Congratulations! You got the job as athletic director during one of the most rapidly changing times in college athletics. Your school, John Doe University, just joined the ever-growing Big Ten Conference.
 
@@ -675,12 +420,16 @@ Your department has &#39;&#39;$150,000&#39;&#39; to navigate the season. Every d
 As athletic director, you will balance three priorities.
 
 &#39;&#39;Budget&#39;&#39;: The amount of your $150,000 remaining
-&#39;&#39;Athlete Well-being&#39;&#39;: An illustrative nimber of how travel, fatigue, and support decisions impact athletes
+&#39;&#39;Athlete Well-being&#39;&#39;: An illustrative indicator of how travel, fatigue, and support decisions impact athletes
 &#39;&#39;Academic Impact&#39;&#39;: An illustrative indicator of how your decisions could affect attendance and academic scores. 
 
 The figures and outcomes in this simulation are hypothetical.
 
-[[Begin your first year-&gt;FieldHockey]]</tw-passagedata><tw-passagedata pid="4" name="FieldHockeyBus" tags="" position="0,225" size="100,100">&lt;div class=&quot;eyebrow&quot;&gt;THE CONSEQUENCE&lt;/div&gt;
+[[Begin your first year-&gt;FieldHockey]]
+&lt;&lt;set $budget = 150000&gt;&gt;
+&lt;&lt;set $morale = 50&gt;&gt;
+&lt;&lt;set $academics = 50&gt;&gt;
+&lt;&lt;set $decisions = []&gt;&gt;&lt;&lt;set $spent = 0&gt;&gt;&lt;&lt;set $cuts = 0&gt;&gt;</tw-passagedata><tw-passagedata pid="4" name="FieldHockeyBus" tags="" position="0,225" size="100,100">&lt;div class=&quot;eyebrow&quot;&gt;THE CONSEQUENCE&lt;/div&gt;
 &#39;&#39;Field hockey&#39;&#39;
 
 The team is unhappy about the longer drive, but you saved $3,000.
@@ -997,8 +746,8 @@ Remaining budget: &lt;&lt;print &quot;$&quot; + $budget.toLocaleString()&gt;&gt;
 
 You meet the savings target, but affected athletes lose a major competition opportunity.
 
- **Planned spending avoided: $50,000**  
-**Remaining budget: &lt;&lt;print &quot;$&quot; + $budget.toLocaleString()&gt;&gt;**
+**Planned spending avoided: $50,000  
+**Remaining budget: &lt;&lt;print &quot;$&quot; + $budget.toLocaleString()&gt;&gt;
 
 &lt;&lt;set $cuts = 50000&gt;&gt;
 
@@ -1029,14 +778,14 @@ What do you choose?
   &lt;&lt;set $morale = Math.max(0, Math.min(100, $morale + (-20)))&gt;&gt;
   &lt;&lt;set $academics = Math.max(0, Math.min(100, $academics + (0)))&gt;&gt;
   &lt;&lt;goto &quot;BudgetCrisisCancel&quot;&gt;&gt;
-&lt;&lt;/link&gt;&gt;</tw-passagedata><tw-passagedata pid="25" name="Ending" tags="" position="500,750" size="100,100">
-&lt;div class=&quot;ad-final&quot;&gt;
+&lt;&lt;/link&gt;&gt;</tw-passagedata><tw-passagedata pid="25" name="Ending" tags="" position="500,750" size="100,100">&lt;div class=&quot;ad-final&quot;&gt;
 
   &lt;div class=&quot;ad-eyebrow&quot;&gt;
     ATHLETIC DEPARTMENT / FINAL REPORT
   &lt;/div&gt;
 
   &lt;h1&gt;YOUR FIRST SEASON IS OVER.&lt;/h1&gt;
+
   &lt;p&gt;Seven decisions. One athletic department.
   A new era of conference competition.&lt;/p&gt;
 
