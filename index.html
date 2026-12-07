@@ -104,33 +104,29 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 		<div id="init-lacking"><p>Browser lacks capabilities required to play.</p><p>Upgrade or switch to another browser.</p></div>
 		<div id="init-loading"><div>Loading&hellip;</div></div>
 	</div>
-	<tw-storydata name="The Cost of Competition" startnode="3" creator="Twine" creator-version="2.12.1" format="SugarCube" format-version="2.37.3" ifid="B4C7F7E4-3A9D-4B6C-BA0A-9EAEC27B4A31" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">body {background:#f4f4f1;color:#202322;font:19px/1.75 Georgia,serif}
-#ui-bar {display:none!important}
-#story {margin:0!important;width:100%!important}
-#passages {max-width:730px;margin:0 auto;padding:100px 28px 90px}
-.passage {animation:appear .35s ease}
-@keyframes appear {from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.passage h1 {font:700 clamp(36px,6vw,58px)/1.12 Georgia,serif;letter-spacing:-1.4px;margin:12px 0 30px}
-.passage h2 {font:700 28px/1.3 Georgia,serif;margin-top:36px}
-.passage p {margin:0 0 24px}
-.eyebrow {font:700 11px/1.5 Arial,sans-serif;letter-spacing:2px;color:#8b3c31;text-transform:uppercase}
-.status {position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:center;gap:34px;flex-wrap:wrap;padding:13px 20px;background:#fff;border-bottom:1px solid #ddd;font:600 11px/1.5 Arial,sans-serif;letter-spacing:.6px;color:#626262}
-.status span {white-space:nowrap}.status strong {color:#202322;margin-left:7px;font-size:13px}
-.passage a.link-internal {display:block;width:fit-content;max-width:100%;font:600 18px/1.5 Georgia,serif;color:#222;background:none;border:0;border-bottom:1px solid #9e9e9e;border-radius:0;padding:5px 0;margin:16px 0;text-decoration:none;transition:color .2s,border-color .2s}
-.passage a.link-internal:hover {color:#9a4035;border-color:#9a4035;background:none}
-.warning {border-left:3px solid #a53e32;padding:12px 18px;background:#fff7f4;font:15px/1.5 Arial,sans-serif;margin:22px 0}
-@media(max-width:650px){.status{gap:6px 16px;padding:10px;font-size:9px}.status strong{font-size:11px}.status span{white-space:normal}#passages{padding:115px 22px 70px}body{font-size:17px}.passage a.link-internal{font-size:17px}}
-@media(prefers-reduced-motion:reduce){.passage{animation:none}}
+	<tw-storydata name="The Cost of Competition" startnode="3" creator="Twine" creator-version="2.12.1" format="SugarCube" format-version="2.37.3" ifid="B4C7F7E4-3A9D-4B6C-BA0A-9EAEC27B4A31" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">
+/* ==========================================
+   BIG TEN ATHLETIC DIRECTOR SIMULATION
+   COMPLETE STORY STYLESHEET
+========================================== */
 
+
+/* ==========================================
+   1. BASE STYLES
+========================================== */
+
+html,
+body {
+  min-height: 100%;
+  background-color: #eae5d9 !important;
+}
 
 body {
-  background-color: #eee9de;
+  color: #25221e;
+  font: 19px/1.75 Georgia, serif;
 
   background-image:
-    /* subtle paper grain */
     url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E"),
-
-    /* faint accounting grid */
     linear-gradient(
       rgba(80, 65, 45, 0.045) 1px,
       transparent 1px
@@ -145,113 +141,22 @@ body {
     180px 180px,
     42px 42px,
     42px 42px;
-
-  color: #25221e;
 }
 
 
+/* ==========================================
+   2. HIDE SUGARCUBE UI
+========================================== */
 
-#story {
-  max-width: 900px;
-  margin: 45px auto;
-  padding: 0 25px;
-}
-
-#passages {
-  background: rgba(255, 253, 247, 0.93);
-  border: 1px solid #d8d0c2;
-  border-top: 5px solid #a32828;
-  box-shadow: 0 15px 45px rgba(50, 40, 25, 0.08);
-  padding: clamp(25px, 5vw, 65px);
-}
-
-/* EDITORIAL HEADINGS */
-
-.passage h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(38px, 6vw, 64px);
-  font-weight: bold;
-  letter-spacing: -2px;
-  line-height: 1.05;
-  color: #24211e;
-}
-
-.passage h2 {
-  font-family: Georgia, serif;
-  color: #a32828;
-}
-
-/* THIN NEWSPAPER RULES */
-
-.passage hr {
-  border: none;
-  border-top: 1px solid #c9c0b1;
-  margin: 35px 0;
-}
-
-/* CHOICE LINKS */
-
-.passage a.link-internal {
-  color: #a32828;
-  font-weight: 700;
-  text-decoration: none;
-  border-bottom: 1px solid currentColor;
-  transition: color 0.2s ease;
-}
-
-.passage a.link-internal:hover {
-  color: #202020;
-}
-
-/* MOBILE */
-
-@media (max-width: 768px) {
-  #story {
-    margin: 15px auto;
-    padding: 0 12px;
-  }
-
-  #passages {
-    padding: 25px 20px;
-  }
-}
-
-/* CENTER THE STORY */
-
-#story {
-  position: relative !important;
-  z-index: 2;
-  width: calc(100% - 40px) !important;
-  max-width: 900px !important;
-  margin: 55px auto !important;
-  padding: 0 !important;
-}
-
-#passages {
-  width: 100% !important;
-  box-sizing: border-box;
-  background: rgba(255, 253, 247, 0.97);
-  border-top: 5px solid #9d2424;
-  box-shadow: 0 20px 60px rgba(45, 32, 20, 0.13);
+#ui-bar {
+  display: none !important;
 }
 
 
-/* VINTAGE MAP BACKGROUND */
+/* ==========================================
+   3. VINTAGE MAP BACKGROUND
+========================================== */
 
-html, body {
-  background-color: #eae5d9 !important;
-  min-height: 100%;
-}
-
-
-/* CUSTOM MAP IMAGE BACKGROUND */
-
-html, body {
-  min-height: 100%;
-  background-color: #eae5d9 !important;
-}
-
-/* Your selected map image */
 body::before {
   content: "";
   position: fixed;
@@ -270,7 +175,6 @@ body::before {
   z-index: 0;
 }
 
-/* Light vintage paper overlay */
 body::after {
   content: "";
   position: fixed;
@@ -282,132 +186,586 @@ body::after {
   z-index: 0;
 }
 
-/* Keep the story above the map */
+
+/* ==========================================
+   4. STORY CONTAINER
+========================================== */
+
 #story {
   position: relative !important;
   z-index: 2;
+
+  width: calc(100% - 40px) !important;
   max-width: 900px !important;
+
   margin: 55px auto !important;
+  padding: 0 !important;
 }
 
-/* Keep the story readable */
 #passages {
+  width: 100% !important;
+  max-width: 730px;
+  margin: 0 auto;
+
+  box-sizing: border-box;
+
+  padding: clamp(25px, 5vw, 65px);
+
   background: rgba(255, 253, 247, 0.97);
+
+  border: 1px solid #d8d0c2;
   border-top: 5px solid #9d2424;
+
   box-shadow: 0 18px 50px rgba(45, 32, 20, 0.12);
 }
 
-/* Mobile adjustments */
-@media (max-width: 700px) {
-  #story {
-    margin: 20px auto !important;
+
+/* ==========================================
+   5. PASSAGE ANIMATION
+========================================== */
+
+.passage {
+  animation: appear 0.35s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 
-  body::before {
-    background-size: cover;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-/* FINAL REPORT â€” consolidated styling. Keep this once, at the end. */
+
+/* ==========================================
+   6. EDITORIAL TYPOGRAPHY
+========================================== */
+
+.passage h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 6vw, 64px);
+  font-weight: 700;
+  letter-spacing: -2px;
+  line-height: 1.05;
+
+  color: #24211e;
+
+  margin: 12px 0 30px;
+}
+
+.passage h2 {
+  font-family: Georgia, serif;
+  font-size: 28px;
+  line-height: 1.3;
+  font-weight: 700;
+
+  color: #a32828;
+
+  margin: 36px 0 16px;
+}
+
+.passage p {
+  margin: 0 0 24px;
+}
+
+.eyebrow {
+  font: 700 11px/1.5 Arial, sans-serif;
+  letter-spacing: 2px;
+
+  color: #8b3c31;
+  text-transform: uppercase;
+}
+
+
+/* ==========================================
+   7. NEWSPAPER DIVIDERS
+========================================== */
+
+.passage hr {
+  border: none;
+  border-top: 1px solid #c9c0b1;
+  margin: 35px 0;
+}
+
+
+/* ==========================================
+   8. STATUS BAR
+========================================== */
+
+.status {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+  right: 0;
+
+  z-index: 10;
+
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 34px;
+
+  padding: 13px 20px;
+
+  background: #fff;
+
+  border-bottom: 1px solid #ddd;
+
+  font: 600 11px/1.5 Arial, sans-serif;
+  letter-spacing: 0.6px;
+
+  color: #626262;
+}
+
+.status span {
+  white-space: nowrap;
+}
+
+.status strong {
+  color: #202322;
+  margin-left: 7px;
+  font-size: 13px;
+}
+
+
+/* ==========================================
+   9. CHOICE LINKS
+========================================== */
+
+.passage a.link-internal {
+  display: block;
+
+  width: fit-content;
+  max-width: 100%;
+
+  font: 700 18px/1.5 Georgia, serif;
+
+  color: #a32828;
+
+  background: none;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  border-radius: 0;
+
+  padding: 5px 0;
+  margin: 16px 0;
+
+  text-decoration: none;
+
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.passage a.link-internal:hover {
+  color: #202020;
+  border-color: #202020;
+  background: none;
+}
+
+
+/* ==========================================
+   10. WARNING BOX
+========================================== */
+
+.warning {
+  border-left: 3px solid #a53e32;
+
+  padding: 12px 18px;
+
+  background: #fff7f4;
+
+  font: 15px/1.5 Arial, sans-serif;
+
+  margin: 22px 0;
+}
+
+
+/* ==========================================
+   11. FINAL REPORT CONTAINER
+========================================== */
+
+/* Remove regular passage spacing on Ending */
+
 body:has(.ad-final) #story {
   width: min(94%, 1000px) !important;
   max-width: 1000px !important;
-  margin: 28px auto !important;
+
+  margin: 12px auto !important;
+  padding: 0 !important;
 }
+
 body:has(.ad-final) #passages {
   width: 100% !important;
   max-width: none !important;
+
   padding: 0 !important;
+
   background: transparent !important;
+
   border: 0 !important;
   box-shadow: none !important;
 }
+
 body:has(.ad-final) .passage {
   width: 100% !important;
   max-width: none !important;
 }
-.ad-final, .ad-final * {box-sizing: border-box;}
+
+
+/* ==========================================
+   12. FINAL REPORT DESIGN
+========================================== */
+
+.ad-final,
+.ad-final * {
+  box-sizing: border-box;
+}
+
 .ad-final {
   display: block;
+
   width: 100%;
   max-width: 900px;
+
   margin: 0 auto;
-  padding: clamp(24px, 5vw, 48px);
+
+  padding: 22px 30px !important;
+
   background: #111c2b;
+
   border: 1px solid #40536b;
+
   color: #f1f5fa;
-  font: 16px/1.6 Arial, Helvetica, sans-serif;
+
+  font: 13px/1.4 Arial, Helvetica, sans-serif;
+
   text-align: left;
 }
+
+
+/* Report eyebrow */
+
 .ad-final .ad-eyebrow {
   color: #e5b970;
-  font: 700 11px/1.4 Arial, sans-serif;
-  letter-spacing: 2px;
-  margin-bottom: 12px;
+
+  font: 700 10px/1.3 Arial, sans-serif;
+
+  letter-spacing: 1.5px;
+
+  margin: 0 0 8px !important;
 }
+
+
+/* Report title */
+
 .ad-final h1 {
-  color: #fff;
-  font: 700 clamp(30px, 5vw, 48px)/1.12 Georgia, serif;
+  color: #ffffff !important;
+
+  font: 700 clamp(25px, 3.5vw, 36px)/1.1 Georgia, serif !important;
+
   letter-spacing: normal;
-  margin: 8px 0 18px;
+
+  margin: 0 0 10px !important;
 }
+
+
+/* Report paragraphs */
+
+.ad-final p {
+  color: #e1e8f0;
+
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+
+  margin: 0 0 10px !important;
+}
+
+
+/* Outcome heading */
+
 .ad-final h2 {
-  color: #e5b970;
-  font: 700 clamp(24px, 3vw, 34px)/1.2 Georgia, serif;
-  margin: 28px 0 12px;
+  color: #e5b970 !important;
+
+  font: 700 22px/1.15 Georgia, serif !important;
+
+  margin: 12px 0 6px !important;
 }
-.ad-final h3 {color: #e5b970; font-size: 16px;}
-.ad-final p {color: #e1e8f0; font-size: 15px; line-height: 1.6; margin: 12px 0 18px;}
+
+
+/* ==========================================
+   13. FINAL REPORT SCORE CARDS
+========================================== */
+
 .ad-final .ad-results {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  display: grid !important;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 9px !important;
+
   width: 100%;
-  margin: 26px 0;
-  padding: 0;
+
+  margin: 14px 0 !important;
+  padding: 0 !important;
 }
-/* SugarCube may insert <br> nodes on line breaks. These must not become grid cells. */
-.ad-final .ad-results > br {display: none !important;}
+
+/* Prevent SugarCube line breaks
+   from appearing as grid items */
+
+.ad-final .ad-results > br {
+  display: none !important;
+}
+
+
+/* Individual score cards */
+
 .ad-final .ad-results > div {
   display: flex;
   flex-direction: column;
+
   align-items: flex-start;
   justify-content: center;
+
   min-width: 0;
-  margin: 0;
-  padding: 20px;
+
+  margin: 0 !important;
+
+  padding: 12px 10px !important;
+
   background: #223449;
+
   border: 1px solid #3c516a;
+
   text-align: left;
 }
+
+
+/* Score labels */
+
 .ad-final .ad-results span {
   display: block;
+
   color: #b4c7d9;
-  font: 700 11px/1.35 Arial, sans-serif;
-  letter-spacing: 1px;
-  margin-bottom: 10px;
+
+  font: 700 9px/1.3 Arial, sans-serif !important;
+
+  letter-spacing: 0.5px;
+
+  margin-bottom: 5px !important;
 }
+
+
+/* Score numbers */
+
 .ad-final .ad-results strong {
   display: block;
+
   color: #fff;
-  font: 800 clamp(21px, 3vw, 30px)/1.2 Arial, sans-serif;
+
+  font: 800 clamp(15px, 2vw, 21px)/1.15 Arial, sans-serif !important;
+
   overflow-wrap: anywhere;
 }
+
+
+/* ==========================================
+   14. BIGGER PICTURE SECTION
+========================================== */
+
 .ad-final .ad-takeaway {
   width: 100%;
-  padding: 22px;
-  margin: 24px 0;
+
+  padding: 12px 16px !important;
+
+  margin: 10px 0 !important;
+
   border-left: 4px solid #e5b970;
+
   background: #223449;
 }
-.ad-final .ad-small {color: #bac9d8; font-size: 12px; line-height: 1.6;}
-.ad-final a, .ad-final a.link-internal {color: #e5b970; border-color: #e5b970;}
-@media(max-width:600px) {
-  body:has(.ad-final) #story {width: calc(100% - 24px) !important; margin: 12px auto !important;}
-  .ad-final {padding: 20px;}
-  .ad-final .ad-results {grid-template-columns: 1fr;}
-  .ad-final .ad-results > div {padding: 16px;}
-}</style><script role="script" id="twine-user-script" type="text/twine-javascript"></script><tw-passagedata pid="1" name="StoryInit" tags="" position="25,25" size="100,100">&lt;&lt;set $budget = 150000&gt;&gt;
+
+.ad-final .ad-takeaway h3 {
+  color: #e5b970;
+
+  font-size: 14px !important;
+  line-height: 1.2 !important;
+
+  margin: 0 0 6px !important;
+}
+
+.ad-final .ad-takeaway p {
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+
+  margin: 0 !important;
+}
+
+
+/* ==========================================
+   15. SIMULATION DISCLOSURE
+========================================== */
+
+.ad-final .ad-small {
+  color: #bac9d8;
+
+  font-size: 10px !important;
+  line-height: 1.35 !important;
+
+  margin: 7px 0 !important;
+}
+
+
+/* ==========================================
+   16. PLAY AGAIN BUTTON
+========================================== */
+
+.ad-final a,
+.ad-final a.link-internal {
+  color: #e5b970 !important;
+
+  border-color: #e5b970 !important;
+
+  font-size: 13px !important;
+
+  margin: 8px 0 0 !important;
+  padding: 4px 0 !important;
+}
+
+.ad-final a:hover {
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+
+/* ==========================================
+   17. TABLET STYLES
+========================================== */
+
+@media (max-width: 768px) {
+
+  #story {
+    margin: 15px auto !important;
+    padding: 0 12px;
+  }
+
+  #passages {
+    padding: 25px 20px;
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  body:has(.ad-final) #story {
+    width: calc(100% - 24px) !important;
+    margin: 12px auto !important;
+  }
+
+  .ad-final {
+    padding: 18px !important;
+  }
+
+  .ad-final .ad-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+
+/* ==========================================
+   18. MOBILE STYLES
+========================================== */
+
+@media (max-width: 650px) {
+
+  .status {
+    gap: 6px 16px;
+    padding: 10px;
+
+    font-size: 9px;
+  }
+
+  .status strong {
+    font-size: 11px;
+  }
+
+  .status span {
+    white-space: normal;
+  }
+
+  #story {
+    width: calc(100% - 24px) !important;
+    margin: 20px auto !important;
+  }
+
+  #passages {
+    padding: 25px 20px;
+  }
+
+  body {
+    font-size: 17px;
+  }
+
+  .passage a.link-internal {
+    font-size: 17px;
+  }
+
+}
+
+
+@media (max-width: 480px) {
+
+  body:has(.ad-final) #story {
+    width: calc(100% - 20px) !important;
+    margin: 8px auto !important;
+  }
+
+  .ad-final {
+    padding: 14px !important;
+  }
+
+  .ad-final h1 {
+    font-size: 25px !important;
+  }
+
+  .ad-final h2 {
+    font-size: 19px !important;
+  }
+
+  .ad-final .ad-results {
+    gap: 7px !important;
+  }
+
+  .ad-final .ad-results > div {
+    padding: 9px !important;
+  }
+
+  .ad-final .ad-results strong {
+    font-size: 17px !important;
+  }
+
+}
+
+
+/* ==========================================
+   19. ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .passage {
+    animation: none;
+  }
+
+}
+</style><script role="script" id="twine-user-script" type="text/twine-javascript"></script><tw-passagedata pid="1" name="StoryInit" tags="" position="25,25" size="100,100">&lt;&lt;set $budget = 150000&gt;&gt;
 &lt;&lt;set $morale = 100&gt;&gt;
 &lt;&lt;set $academics = 100&gt;&gt;
 &lt;&lt;set $spent = 0&gt;&gt;
