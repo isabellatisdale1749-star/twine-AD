@@ -104,668 +104,188 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 		<div id="init-lacking"><p>Browser lacks capabilities required to play.</p><p>Upgrade or switch to another browser.</p></div>
 		<div id="init-loading"><div>Loading&hellip;</div></div>
 	</div>
-	<tw-storydata name="The Cost of Competition" startnode="3" creator="Twine" creator-version="2.12.1" format="SugarCube" format-version="2.37.3" ifid="B4C7F7E4-3A9D-4B6C-BA0A-9EAEC27B4A31" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">
-/* ==========================================
-   BIG TEN ATHLETIC DIRECTOR SIMULATION
-   COMPLETE STORY STYLESHEET
-========================================== */
-
-
-/* ==========================================
-   1. BASE STYLES
-========================================== */
-
-html,
-body {
-  min-height: 100%;
-  background-color: #eae5d9 !important;
-}
-
-body {
-  color: #25221e;
-  font: 19px/1.75 Georgia, serif;
-
-  background-image:
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E"),
-    linear-gradient(
-      rgba(80, 65, 45, 0.045) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(80, 65, 45, 0.045) 1px,
-      transparent 1px
-    );
-
-  background-size:
-    180px 180px,
-    42px 42px,
-    42px 42px;
-}
-
-
-/* ==========================================
-   2. HIDE SUGARCUBE UI
-========================================== */
-
-#ui-bar {
-  display: none !important;
-}
-
-
-/* ==========================================
-   3. VINTAGE MAP BACKGROUND
-========================================== */
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-
-  background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDabIMymAKj2LSkUclk0aGc3M5RrSFshpTOsly1QTilA&s");
-
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-
-  opacity: 0.25;
-  filter: grayscale(1) sepia(0.45);
-
-  pointer-events: none;
-  z-index: 0;
-}
-
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-
-  background: rgba(234, 229, 217, 0.15);
-
-  pointer-events: none;
-  z-index: 0;
-}
-
-
-/* ==========================================
-   4. STORY CONTAINER
-========================================== */
-
-#story {
-  position: relative !important;
-  z-index: 2;
-
-  width: calc(100% - 40px) !important;
-  max-width: 900px !important;
-
-  margin: 55px auto !important;
-  padding: 0 !important;
-}
-
-#passages {
-  width: 100% !important;
-  max-width: 730px;
-  margin: 0 auto;
-
-  box-sizing: border-box;
-
-  padding: clamp(25px, 5vw, 65px);
-
-  background: rgba(255, 253, 247, 0.97);
-
-  border: 1px solid #d8d0c2;
-  border-top: 5px solid #9d2424;
-
-  box-shadow: 0 18px 50px rgba(45, 32, 20, 0.12);
-}
-
-
-/* ==========================================
-   5. PASSAGE ANIMATION
-========================================== */
-
-.passage {
-  animation: appear 0.35s ease;
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-
-/* ==========================================
-   6. EDITORIAL TYPOGRAPHY
-========================================== */
-
-.passage h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(38px, 6vw, 64px);
-  font-weight: 700;
-  letter-spacing: -2px;
-  line-height: 1.05;
-
-  color: #24211e;
-
-  margin: 12px 0 30px;
-}
-
-.passage h2 {
-  font-family: Georgia, serif;
-  font-size: 28px;
-  line-height: 1.3;
-  font-weight: 700;
-
-  color: #a32828;
-
-  margin: 36px 0 16px;
-}
-
-.passage p {
-  margin: 0 0 24px;
-}
-
-.eyebrow {
-  font: 700 11px/1.5 Arial, sans-serif;
-  letter-spacing: 2px;
-
-  color: #8b3c31;
-  text-transform: uppercase;
-}
-
-
-/* ==========================================
-   7. NEWSPAPER DIVIDERS
-========================================== */
-
-.passage hr {
-  border: none;
-  border-top: 1px solid #c9c0b1;
-  margin: 35px 0;
-}
-
-
-/* ==========================================
-   8. STATUS BAR
-========================================== */
-
-.status {
-  position: fixed;
-
-  top: 0;
-  left: 0;
-  right: 0;
-
-  z-index: 10;
-
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-
-  gap: 34px;
-
-  padding: 13px 20px;
-
-  background: #fff;
-
-  border-bottom: 1px solid #ddd;
-
-  font: 600 11px/1.5 Arial, sans-serif;
-  letter-spacing: 0.6px;
-
-  color: #626262;
-}
-
-.status span {
-  white-space: nowrap;
-}
-
-.status strong {
-  color: #202322;
-  margin-left: 7px;
-  font-size: 13px;
-}
-
-
-/* ==========================================
-   9. CHOICE LINKS
-========================================== */
-
-.passage a.link-internal {
-  display: block;
-
-  width: fit-content;
-  max-width: 100%;
-
-  font: 700 18px/1.5 Georgia, serif;
-
-  color: #a32828;
-
-  background: none;
-  border: 0;
-  border-bottom: 1px solid currentColor;
-  border-radius: 0;
-
-  padding: 5px 0;
-  margin: 16px 0;
-
-  text-decoration: none;
-
-  transition:
-    color 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.passage a.link-internal:hover {
-  color: #202020;
-  border-color: #202020;
-  background: none;
-}
-
-
-/* ==========================================
-   10. WARNING BOX
-========================================== */
-
-.warning {
-  border-left: 3px solid #a53e32;
-
-  padding: 12px 18px;
-
-  background: #fff7f4;
-
-  font: 15px/1.5 Arial, sans-serif;
-
-  margin: 22px 0;
-}
-
-
-/* ==========================================
-   11. FINAL REPORT CONTAINER
-========================================== */
-
-/* Remove regular passage spacing on Ending */
-
-body:has(.ad-final) #story {
-  width: min(94%, 1000px) !important;
-  max-width: 1000px !important;
-
-  margin: 12px auto !important;
-  padding: 0 !important;
-}
-
-body:has(.ad-final) #passages {
-  width: 100% !important;
-  max-width: none !important;
-
-  padding: 0 !important;
-
-  background: transparent !important;
-
-  border: 0 !important;
-  box-shadow: none !important;
-}
-
-body:has(.ad-final) .passage {
-  width: 100% !important;
-  max-width: none !important;
-}
-
-
-/* ==========================================
-   12. FINAL REPORT DESIGN
-========================================== */
-
-.ad-final,
-.ad-final * {
-  box-sizing: border-box;
-}
-
-.ad-final {
-  display: block;
-
-  width: 100%;
-  max-width: 900px;
-
-  margin: 0 auto;
-
-  padding: 22px 30px !important;
-
-  background: #111c2b;
-
-  border: 1px solid #40536b;
-
-  color: #f1f5fa;
-
-  font: 13px/1.4 Arial, Helvetica, sans-serif;
-
-  text-align: left;
-}
-
-
-/* Report eyebrow */
-
-.ad-final .ad-eyebrow {
-  color: #e5b970;
-
-  font: 700 10px/1.3 Arial, sans-serif;
-
-  letter-spacing: 1.5px;
-
-  margin: 0 0 8px !important;
-}
-
-
-/* Report title */
-
-.ad-final h1 {
-  color: #ffffff !important;
-
-  font: 700 clamp(25px, 3.5vw, 36px)/1.1 Georgia, serif !important;
-
-  letter-spacing: normal;
-
-  margin: 0 0 10px !important;
-}
-
-
-/* Report paragraphs */
-
-.ad-final p {
-  color: #e1e8f0;
-
-  font-size: 13px !important;
-  line-height: 1.4 !important;
-
-  margin: 0 0 10px !important;
-}
-
-
-/* Outcome heading */
-
-.ad-final h2 {
-  color: #e5b970 !important;
-
-  font: 700 22px/1.15 Georgia, serif !important;
-
-  margin: 12px 0 6px !important;
-}
-
-
-/* ==========================================
-   13. FINAL REPORT SCORE CARDS
-========================================== */
-
-.ad-final .ad-results {
-  display: grid !important;
-
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-
-  gap: 9px !important;
-
-  width: 100%;
-
-  margin: 14px 0 !important;
-  padding: 0 !important;
-}
-
-/* Prevent SugarCube line breaks
-   from appearing as grid items */
-
-.ad-final .ad-results > br {
-  display: none !important;
-}
-
-
-/* Individual score cards */
+	<tw-storydata name="The Cost of Competition" startnode="3" creator="Twine" creator-version="2.12.1" format="SugarCube" format-version="2.37.3" ifid="B4C7F7E4-3A9D-4B6C-BA0A-9EAEC27B4A31" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">.ad-final .ad-results > br { display: none !important; }
 
 .ad-final .ad-results > div {
   display: flex;
   flex-direction: column;
-
   align-items: flex-start;
   justify-content: center;
-
   min-width: 0;
-
   margin: 0 !important;
-
   padding: 12px 10px !important;
-
   background: #223449;
-
   border: 1px solid #3c516a;
-
   text-align: left;
 }
 
-
-/* Score labels */
-
 .ad-final .ad-results span {
   display: block;
-
-  color: #b4c7d9;
-
-  font: 700 9px/1.3 Arial, sans-serif !important;
-
-  letter-spacing: 0.5px;
-
   margin-bottom: 5px !important;
+  color: #b4c7d9;
+  font: 700 9px/1.3 Arial, sans-serif !important;
+  letter-spacing: .5px;
 }
-
-
-/* Score numbers */
 
 .ad-final .ad-results strong {
   display: block;
-
   color: #fff;
-
   font: 800 clamp(15px, 2vw, 21px)/1.15 Arial, sans-serif !important;
-
   overflow-wrap: anywhere;
 }
 
-
-/* ==========================================
-   14. BIGGER PICTURE SECTION
-========================================== */
-
+/* 8. Final takeaway, disclaimer and restart */
 .ad-final .ad-takeaway {
   width: 100%;
-
-  padding: 12px 16px !important;
-
   margin: 10px 0 !important;
-
-  border-left: 4px solid #e5b970;
-
+  padding: 12px 16px !important;
   background: #223449;
+  border-left: 4px solid #e5b970;
 }
 
 .ad-final .ad-takeaway h3 {
+  margin: 0 0 6px !important;
   color: #e5b970;
-
   font-size: 14px !important;
   line-height: 1.2 !important;
-
-  margin: 0 0 6px !important;
 }
 
 .ad-final .ad-takeaway p {
+  margin: 0 !important;
   font-size: 12px !important;
   line-height: 1.4 !important;
-
-  margin: 0 !important;
 }
-
-
-/* ==========================================
-   15. SIMULATION DISCLOSURE
-========================================== */
 
 .ad-final .ad-small {
+  margin: 7px 0 !important;
   color: #bac9d8;
-
   font-size: 10px !important;
   line-height: 1.35 !important;
-
-  margin: 7px 0 !important;
 }
 
-
-/* ==========================================
-   16. PLAY AGAIN BUTTON
-========================================== */
-
-.ad-final a,
-.ad-final a.link-internal {
-  color: #e5b970 !important;
-
-  border-color: #e5b970 !important;
-
-  font-size: 13px !important;
-
+.ad-final a, .ad-final a.link-internal {
   margin: 8px 0 0 !important;
   padding: 4px 0 !important;
+  color: #e5b970 !important;
+  border-color: #e5b970 !important;
+  font-size: 13px !important;
 }
 
 .ad-final a:hover {
-  color: #ffffff !important;
-  border-color: #ffffff !important;
+  color: #fff !important;
+  border-color: #fff !important;
 }
 
-
-/* ==========================================
-   17. TABLET STYLES
-========================================== */
-
+/* 9. Responsive layout */
 @media (max-width: 768px) {
-
-  #story {
-    margin: 15px auto !important;
-    padding: 0 12px;
-  }
-
-  #passages {
-    padding: 25px 20px;
-  }
-
+  #story { margin: 15px auto !important; }
+  #passages { padding: 25px 20px; }
 }
 
 @media (max-width: 700px) {
-
   body:has(.ad-final) #story {
     width: calc(100% - 24px) !important;
     margin: 12px auto !important;
   }
-
-  .ad-final {
-    padding: 18px !important;
-  }
-
+  .ad-final { padding: 18px !important; }
   .ad-final .ad-results {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
 }
 
-
-/* ==========================================
-   18. MOBILE STYLES
-========================================== */
-
 @media (max-width: 650px) {
-
+  body { font-size: 17px; }
   .status {
     gap: 6px 16px;
     padding: 10px;
-
     font-size: 9px;
   }
-
-  .status strong {
-    font-size: 11px;
-  }
-
-  .status span {
-    white-space: normal;
-  }
-
+  .status strong { font-size: 11px; }
+  .status span { white-space: normal; }
   #story {
     width: calc(100% - 24px) !important;
     margin: 20px auto !important;
   }
-
-  #passages {
-    padding: 25px 20px;
-  }
-
-  body {
-    font-size: 17px;
-  }
-
-  .passage a.link-internal {
-    font-size: 17px;
-  }
-
+  .passage a.link-internal { font-size: 17px; }
 }
 
-
 @media (max-width: 480px) {
-
   body:has(.ad-final) #story {
     width: calc(100% - 20px) !important;
     margin: 8px auto !important;
   }
-
-  .ad-final {
-    padding: 14px !important;
-  }
-
-  .ad-final h1 {
-    font-size: 25px !important;
-  }
-
-  .ad-final h2 {
-    font-size: 19px !important;
-  }
-
-  .ad-final .ad-results {
-    gap: 7px !important;
-  }
-
-  .ad-final .ad-results > div {
-    padding: 9px !important;
-  }
-
-  .ad-final .ad-results strong {
-    font-size: 17px !important;
-  }
-
+  .ad-final { padding: 14px !important; }
+  .ad-final h1 { font-size: 25px !important; }
+  .ad-final h2 { font-size: 19px !important; }
+  .ad-final .ad-results { gap: 7px !important; }
+  .ad-final .ad-results > div { padding: 9px !important; }
+  .ad-final .ad-results strong { font-size: 17px !important; }
 }
-
-
-/* ==========================================
-   19. ACCESSIBILITY
-========================================== */
 
 @media (prefers-reduced-motion: reduce) {
+  .passage { animation: none; }
+}
+</style><script role="script" id="twine-user-script" type="text/twine-javascript">
+(function () {
 
-  .passage {
-    animation: none;
+  function resizeTwine() {
+    const passage = document.querySelector(".passage");
+    const container = document.querySelector("#passages");
+
+    if (!passage || !container) return;
+
+    const passageBottom =
+      passage.getBoundingClientRect().bottom +
+      window.scrollY;
+
+    const height = Math.ceil(
+      Math.max(
+        passageBottom + 100,
+        container.scrollHeight + 100,
+        document.documentElement.scrollHeight
+      )
+    );
+
+    window.parent.postMessage({
+      type: "twine-resize",
+      height: height
+    }, "*");
   }
 
-}
-</style><script role="script" id="twine-user-script" type="text/twine-javascript"></script><tw-passagedata pid="1" name="StoryInit" tags="" position="25,25" size="100,100">&lt;&lt;set $budget = 150000&gt;&gt;
+  function scheduleResize() {
+    requestAnimationFrame(resizeTwine);
+    setTimeout(resizeTwine, 100);
+    setTimeout(resizeTwine, 350);
+    setTimeout(resizeTwine, 700);
+  }
+
+  $(document).on(":passagedisplay", function () {
+    scheduleResize();
+  });
+
+  window.addEventListener("load", scheduleResize);
+  window.addEventListener("resize", scheduleResize);
+
+  window.addEventListener("message", function (event) {
+    if (event.data?.type === "twine-request-height") {
+      scheduleResize();
+    }
+  });
+
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(scheduleResize);
+
+    const passages = document.querySelector("#passages");
+
+    if (passages) {
+      observer.observe(passages);
+    }
+  }
+
+  scheduleResize();
+
+})();
+</script><tw-passagedata pid="1" name="StoryInit" tags="" position="25,25" size="100,100">&lt;&lt;set $budget = 150000&gt;&gt;
 &lt;&lt;set $morale = 100&gt;&gt;
 &lt;&lt;set $academics = 100&gt;&gt;
 &lt;&lt;set $spent = 0&gt;&gt;
