@@ -199,7 +199,132 @@ body::before, body::after { display: none !important; }
 
 .warning {
   margin: 22px 0;
-  padding: 12px 18px;</style><script role="script" id="twine-user-script" type="text/twine-javascript">
+  padding: 12px 18px;
+    text-transform: uppercase;
+}
+
+.ad-final .ad-results strong {
+  display: block;
+  color: #fff;
+  font: 800 clamp(23px, 3vw, 37px)/1 Arial, sans-serif !important;
+  letter-spacing: -.7px;
+  overflow-wrap: anywhere;
+}
+
+/* 8. Bigger picture — a distinct editorial panel */
+.ad-final .ad-takeaway {
+  width: 100%;
+  margin: 26px 0 22px !important;
+  padding: clamp(22px, 4vw, 34px) !important;
+  background: #f8f4e9;
+  border: 0;
+  border-left: 6px solid #e5b970;
+  box-shadow: 0 10px 30px rgba(0,0,0,.15);
+}
+
+.ad-final .ad-takeaway h3 {
+  margin: 0 0 12px !important;
+  color: #13294b !important;
+  font: 700 clamp(20px, 3vw, 27px)/1.18 Georgia, serif !important;
+}
+
+.ad-final .ad-takeaway p {
+  max-width: none;
+  margin: 0 !important;
+  color: #273a50 !important;
+  font-size: 15px !important;
+  line-height: 1.65 !important;
+}
+
+.ad-final .ad-small {
+  margin: 12px 0 !important;
+  color: #b9c9da !important;
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+}
+
+/* Restart link styled as a clear action */
+.ad-final a.link-internal {
+  display: inline-block !important;
+  width: auto;
+  margin: 20px 0 4px !important;
+  padding: 13px 22px !important;
+  color: #13294b !important;
+  background: #e5b970 !important;
+  border: 1px solid #e5b970 !important;
+  border-radius: 2px !important;
+  font: 800 13px/1.4 Arial, sans-serif !important;
+  letter-spacing: .6px;
+  text-decoration: none !important;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.ad-final a.link-internal:hover,
+.ad-final a.link-internal:focus-visible {
+  color: #13294b !important;
+  background: #f6d9a0 !important;
+  transform: translateY(-2px);
+}
+
+.ad-final a:not(.link-internal) { color: #f1ce8d; }
+/* 9. Responsive layout */
+@media (max-width: 768px) {
+  #story { margin: 15px auto !important; }
+  #passages { padding: 25px 20px; }
+}
+
+@media (max-width: 700px) {
+  body:has(.ad-final) #story {
+    width: calc(100% - 24px) !important;
+    margin: 75px auto 30px !important;
+  }
+  .ad-final { padding: 25px !important; }
+  .ad-final .ad-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  body { font-size: 17px; }
+  .status {
+    gap: 6px 16px;
+    padding: 10px;
+    font-size: 9px;
+  }
+  .status strong { font-size: 11px; }
+  .status span { white-space: normal; }
+  #story {
+    width: calc(100% - 24px) !important;
+    margin: 20px auto !important;
+  }
+  .passage a.link-internal { font-size: 17px; }
+}
+
+@media (max-width: 480px) {
+  body:has(.ad-final) #story {
+    width: calc(100% - 20px) !important;
+    margin: 8px auto !important;
+  }
+  .ad-final { padding: 22px 17px !important; }
+  .ad-final::after { right: 12px; top: 38px; font-size: 28px; }
+  .ad-final h1 { font-size: 34px !important; }
+  .ad-final h2 { font-size: 24px !important; }
+  .ad-final .ad-results { gap: 9px !important; }
+  .ad-final .ad-results > div { min-height: 108px; padding: 14px 11px !important; }
+  .ad-final .ad-results strong { font-size: 25px !important; }
+  .ad-final .ad-takeaway { padding: 20px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .passage { animation: none; }
+  .ad-final a.link-internal { transition: none; }
+}
+
+/* Final report score numbers — gold */
+.ad-final .ad-results strong {
+  color: #e5b970 !important;
+}
+</style><script role="script" id="twine-user-script" type="text/twine-javascript">
 (function () {
 
   function resizeTwine() {
@@ -637,69 +762,56 @@ What do you choose?
   &lt;/div&gt;
 
   &lt;h1&gt;YOUR FIRST SEASON IS OVER.&lt;/h1&gt;
-
   &lt;p&gt;Seven decisions. One athletic department.
   A new era of conference competition.&lt;/p&gt;
-
   &lt;&lt;if $budget &lt; 0&gt;&gt;
     &lt;h2&gt;OVER BUDGET&lt;/h2&gt;
     &lt;p&gt;You exceeded your available resources.
     Supporting your teams came at a financial
     cost your department could not cover.&lt;/p&gt;
-
   &lt;&lt;elseif $morale &lt; 45&gt;&gt;
     &lt;h2&gt;AT WHAT COST?&lt;/h2&gt;
     &lt;p&gt;You made difficult spending decisions,
     but your choices placed substantial pressure
     on athlete well-being.&lt;/p&gt;
-
   &lt;&lt;elseif $academics &lt; 45&gt;&gt;
     &lt;h2&gt;THE TIME TRADE-OFF&lt;/h2&gt;
     &lt;p&gt;Your decisions created challenges for
     athletes balancing competition and their
     academic responsibilities.&lt;/p&gt;
-
   &lt;&lt;elseif $morale &gt;= 70 &amp;&amp; $academics &gt;= 70&gt;&gt;
     &lt;h2&gt;THE BALANCING ACT&lt;/h2&gt;
     &lt;p&gt;You supported athlete well-being and
     academic priorities while managing the
     financial demands of competition.&lt;/p&gt;
-
   &lt;&lt;else&gt;&gt;
     &lt;h2&gt;TOUGH CALLS&lt;/h2&gt;
     &lt;p&gt;You balanced competing priorities,
     but every decision created trade-offs
     for your athletic department.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
-
   &lt;div class=&quot;ad-results&quot;&gt;
-
     &lt;div&gt;
       &lt;span&gt;BUDGET REMAINING&lt;/span&gt;
       &lt;strong&gt;
         &lt;&lt;print &quot;$&quot; + $budget.toLocaleString(&quot;en-US&quot;)&gt;&gt;
       &lt;/strong&gt;
     &lt;/div&gt;
-
     &lt;div&gt;
       &lt;span&gt;TOTAL SPENT&lt;/span&gt;
       &lt;strong&gt;
         &lt;&lt;print &quot;$&quot; + (150000 - $budget).toLocaleString(&quot;en-US&quot;)&gt;&gt;
       &lt;/strong&gt;
     &lt;/div&gt;
-
     &lt;div&gt;
       &lt;span&gt;ATHLETE WELL-BEING&lt;/span&gt;
       &lt;strong&gt;&lt;&lt;print $morale&gt;&gt; / 100&lt;/strong&gt;
     &lt;/div&gt;
-
     &lt;div&gt;
       &lt;span&gt;ACADEMIC IMPACT&lt;/span&gt;
       &lt;strong&gt;&lt;&lt;print $academics&gt;&gt; / 100&lt;/strong&gt;
     &lt;/div&gt;
-
   &lt;/div&gt;
-
   &lt;div class=&quot;ad-takeaway&quot;&gt;
     &lt;h3&gt;THE BIGGER PICTURE&lt;/h3&gt;
     &lt;p&gt;Expanding the Big Ten creates
@@ -710,7 +822,6 @@ What do you choose?
     athlete well-being and academic time
     also shape the experience.&lt;/p&gt;
   &lt;/div&gt;
-
   &lt;p class=&quot;ad-small&quot;&gt;
     This simulation uses hypothetical
     budgets and illustrative scoring.
